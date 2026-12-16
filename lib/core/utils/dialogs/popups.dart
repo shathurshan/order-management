@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:order_management/core/utils/dialogs/order_popup_dialog.dart';
 import 'package:order_management/core/utils/dialogs/reusable.widget.dart';
 import 'package:order_management/data/model/order_model.dart';
+import 'package:order_management/data/service/google_maps_service.dart';
 
 const Color _timelineColor = Color(0xFF48BFE3);
 
@@ -121,7 +122,6 @@ Future<void> showOrderDetailsDialog(
                   ),
                 ],
               ),
-
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -129,9 +129,7 @@ Future<void> showOrderDetailsDialog(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       OrderSummary(order: order),
-
                       const SizedBox(height: 24),
-
                       DetailSection(
                         title: 'Merchant Details',
                         children: [
@@ -157,9 +155,7 @@ Future<void> showOrderDetailsDialog(
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 24),
-
                       DetailSection(
                         title: 'Customer Details',
                         children: [
@@ -181,9 +177,7 @@ Future<void> showOrderDetailsDialog(
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 24),
-
                       DetailSection(
                         title: 'Origin Warehouse',
                         children: [
@@ -205,9 +199,7 @@ Future<void> showOrderDetailsDialog(
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 24),
-
                       DetailSection(
                         title: 'Destination Warehouse',
                         children: [
@@ -231,6 +223,36 @@ Future<void> showOrderDetailsDialog(
                       ),
                     ],
                   ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Shipment Navigation',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () async {
+                    try {
+                      await GoogleMapsService().navigateTo(
+                        latitude: order.latitude,
+                        longitude: order.longitude,
+                      );
+                    } catch (e) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(e.toString()),
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.navigation),
+                  label: const Text('Navigate with Google Maps'),
                 ),
               ),
             ],

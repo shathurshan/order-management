@@ -41,11 +41,12 @@ dependencies:
   http: ^1.2.0
   flutter_json_view: ^1.1.4
   get: ^4.6.6
-  url_launcher: ^6.2.5
+  url_launcher: ^6.3.2
   internet_connection_checker_plus: ^2.3.0
   logger: ^2.3.0
   flutter_html: ^3.0.0-beta.2
   dio: ^5.11.1
+  google_maps_flutter: ^2.12.3
 
 dev_dependencies:
   flutter_test:
